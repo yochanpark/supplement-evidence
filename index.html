@@ -39,13 +39,13 @@ blockquote{margin:6px 0;padding:0 0 0 14px;border-left:1px solid var(--thin);fon
 <nav><div class="w"><a href="#home"><b>근거표</b></a><a href="#beta-carotene">성분 보기</a><a href="#changes">바뀐 점</a><a href="#how">확인 방법</a></div></nav>
 
 <main>
-<div id="home" data-v>
+<div data-v="home">
  <div class="hero"><div class="w"><h1>이 성분, 어디까지<br>인정받았을까요?</h1><p>식약처와 해외 기관의 판단, 최근 연구를 한 표에서 봅니다.</p>
  <div class="pick" role="group" aria-label="보는 방식"><button type="button" data-m="easy"><b>일반용</b>쉬운 말로, 주의할 점부터</button><button type="button" data-m="pro"><b>업무용</b>제약·원료 회사, 원문과 수치부터</button></div>
  <form id="f"><input id="q" aria-label="성분 이름" placeholder="예: 베타카로틴"><button>찾기</button></form><div id="msg" role="status"></div></div></div>
  <div class="w view"><section><h2>다루는 성분</h2><div class="row"><b><a href="#beta-carotene">베타카로틴</a></b><span>식약처는 시각, 피부·점막, 세포 기능을 인정합니다. 유럽은 비슷한 기능을 비타민 A 이름으로 인정하고, 베타카로틴 이름의 항산화·자외선 보호 문구는 인정하지 않았습니다.</span></div></section></div></div>
 
-<div id="beta-carotene" data-v hidden><div class="w view item">
+<div data-v="beta-carotene" hidden><div class="w view item">
 <section data-s="top"><h1>베타카로틴</h1><p>몸 안에서 비타민 A로 바뀌는 성분 <span class="src">(<a href="https://pubmed.ncbi.nlm.nih.gov/20980645/">J Nutr, 2010</a>)</span></p><div class="pick" role="group" aria-label="보는 방식"><button type="button" data-m="easy"><b>일반용</b>쉬운 말로, 주의할 점부터</button><button type="button" data-m="pro"><b>업무용</b>제약·원료 회사, 원문과 수치부터</button></div>
 <p class="easy" style="font-size:20px"><b>식약처는 시각, 피부·점막, 세포 기능을 인정합니다. 유럽은 비슷한 기능을 비타민 A 이름으로 인정하고, 베타카로틴 이름의 항산화·자외선 보호 문구는 인정하지 않았습니다.</b></p>
 <a class="get" href="files/beta-carotene.xlsx" download="근거표_베타카로틴_2026-12-24.xlsx">엑셀로 내려받기</a><p class="src">기관별 판단, 연구, 원문 인용, 출처 링크, 확인 날짜가 들어 있습니다.</p></section>
@@ -66,9 +66,9 @@ blockquote{margin:6px 0;padding:0 0 0 14px;border-left:1px solid var(--thin);fon
 <p class="pro">인허가나 표시·광고 판단에는 관할 기관의 최신 원문을 확인하세요.</p></section>
 </div></div>
 
-<div id="changes" data-v hidden><div class="w view"><section><h1>바뀐 점</h1><p>자료가 바뀌면 이전 내용과 함께 남깁니다.</p><p><b>아직 기록된 변경이 없습니다.</b> 2026-12-24부터 비교하고 있습니다.</p></section></div></div>
+<div data-v="changes" hidden><div class="w view"><section><h1>바뀐 점</h1><p>자료가 바뀌면 이전 내용과 함께 남깁니다.</p><p><b>아직 기록된 변경이 없습니다.</b> 2026-12-24부터 비교하고 있습니다.</p></section></div></div>
 
-<div id="how" data-v hidden><div class="w view"><section><h1>확인 방법</h1>
+<div data-v="how" hidden><div class="w view"><section><h1>확인 방법</h1>
  <div class="row"><b>자료 받기</b><span><span class="tag">프로그램</span><br>받은 자료를 이전 값과 비교해 바뀐 것만 고릅니다.</span></div>
  <div class="row"><b>근거 정리</b><span><span class="tag">AI</span><br>해외 자료와 논문을 읽고 설명과 인용문을 씁니다. 지금은 초안을 한 번 쓴 상태이고 자동으로 돌지 않습니다.</span></div>
  <div class="row"><b>반박</b><span><span class="tag">다른 AI, 준비 중</span><br>앞의 설명 없이 원문만 보고 맞는지 따집니다.</span></div>
@@ -79,7 +79,7 @@ blockquote{margin:6px 0;padding:0 0 0 14px;border-left:1px solid var(--thin);fon
 <script>{
 const NAMES={"베타카로틴": "beta-carotene"};
 const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
-const show=()=>{const h=location.hash.slice(1),k=[...all('[data-v]')].some(e=>e.id===h)?h:'home';all('[data-v]').forEach(e=>e.hidden=e.id!==k);all('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+const show=()=>{const h=location.hash.slice(1),k=[...all('[data-v]')].some(e=>e.dataset.v===h)?h:'home';all('[data-v]').forEach(e=>e.hidden=e.dataset.v!==k);all('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 const O={easy:['top','warn','dose','org','study','state'],pro:['top','org','warn','study','dose','state']};
 const mode=m=>{all('.item').forEach(b=>O[m].forEach(k=>b.append(b.querySelector('[data-s='+k+']'))));for(const c of ['easy','pro'])all('.'+c).forEach(e=>e.hidden=c!==m);all('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===m));try{localStorage.setItem('view',m)}catch{}};
